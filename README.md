@@ -1,15 +1,21 @@
 # AI Code Debugger
 
-A Streamlit app that uses Google's Gemini API to inspect a screenshot of code or
-an error message and return either progressive hints or a suggested fix.
+A Streamlit app that uses Google's Gemini API to debug pasted code, error
+messages, logs, source files, and screenshots. Its dark, centered interface
+keeps the text composer, file attachments, and debugging action together.
 
 ## Features
 
-- Upload PNG, JPG, or JPEG screenshots.
+- Paste code, error messages, or logs directly into the composer.
+- Attach up to 10 PNG, JPG, JPEG, source-code, or text/log files at once.
+- Analyze multiple files and screenshots together to trace related issues.
 - Choose **Hints** or **Solution with code**.
-- Send the screenshot for analysis only after clicking **Debug Code**.
+- Send input for analysis only after clicking **Debug**.
 - Get a Markdown-formatted explanation from Gemini.
 - Load the local API key from `.env`; use Streamlit secrets when deployed.
+
+Text files must be UTF-8 and at most 128 KB each. Keep the combined pasted and
+uploaded text under 80,000 characters; images may be up to 8 MB each.
 
 ## Run locally
 
@@ -51,5 +57,5 @@ Keep `.env` private. It is excluded from Git by `.gitignore`.
 ## Notes
 
 Gemini's analysis is a suggestion, not a guarantee. Review generated code before
-using it, and avoid uploading screenshots that contain credentials or other
-sensitive information.
+using it, and avoid pasting or uploading credentials or other sensitive
+information.
